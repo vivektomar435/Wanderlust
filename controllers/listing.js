@@ -74,7 +74,7 @@ module.exports.showListing = async (req , res)=>{
  module.exports.destroyListing = async (req , res)=>{
     let {id} = req.params;
     let deleted = await Listing.findByIdAndDelete(id);
-    req.flash("success","Listing Deleted!");
+    req.flash("error","Listing Deleted!");
     console.log(deleted);
     res.redirect("/listings");
 };
