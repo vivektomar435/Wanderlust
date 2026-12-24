@@ -1,0 +1,95 @@
+<% layout("layouts/boilerplate.ejs")%>
+<script>
+  const mapToken = "<%=process.env.MAP_TOKEN%>";
+  const listing= <%-JSON.stringify(listing)%>;
+</script>
+<br>
+<body>
+    <div class="row">
+        <div class="col-8 offset-2">
+      <b><h4 class="mt-2 mb-0"><%=listing.title%></h4></b>
+    <div class="card mt-4">
+         <div class="card-body">
+     <img src="<%=listing.image.url%>" class="card-img" alt="<%=listing.image.filename%>">
+     <i>Ownned by "<%=listing.owner.username%>"</i>
+    <p class="card-text fg-2"><%=((listing.description != "")&&(listing.description != null)) ? listing.description : "There is no description."%></p>
+     <p class="card-text fg-2">&#8377;<%=listing.price.toLocaleString("en-IN")%></p>
+     <p class="card-text fg-2"><%=listing.location%></p>
+     <p class="card-text fg-2"><%=listing.country%></p>
+    </div>
+    </div>
+    </div> 
+       <br>
+     <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
+    <div class="btns row gx-3 col-8 offset-2">
+         <a href="/listings/<%=listing._id%>/edit" class="btn-solid theme-inverse mb-5 col-4 offset-1 md:col-2">Edit</a>
+    <form method="POST" action="/listings/<%=listing._id%>/delete?_method=DELETE" class="mb-5 col-2"><button class="btn-solid theme-inverse offset-1 md:col-12" style="background-color: black;">Delete</button> </form>
+    </div>
+  <%}%>
+        
+      <div class ="col-8 offset-2 mb-3">
+        <hr>
+         <% if(currUser){%>
+        <h4>Leave a Review</h4>
+        <form action="/listings/<%=listing._id%>/reviews" method="POST" data-bs-validate="valid" novalidate>
+           <div class="mb-2 mt-3">
+              <label for="rating" class="form-label">Rating</label>
+          <fieldset class="starability-slot">
+  <input type="radio" id="no-rate" class="input-no-rate" name="review[rating]" value="1" checked aria-label="No rating." />
+  <input type="radio" id="first-rate1" name="review[rating]" value="1" />
+  <label for="first-rate1" title="Terrible">1 star</label>
+  <input type="radio" id="first-rate2" name="review[rating]" value="2" />
+  <label for="first-rate2" title="Not good">2 stars</label>
+  <input type="radio" id="first-rate3" name="review[rating]" value="3" />
+  <label for="first-rate3" title="Average">3 stars</label>
+  <input type="radio" id="first-rate4" name="review[rating]" value="4" />
+  <label for="first-rate4" title="Very good">4 stars</label>
+  <input type="radio" id="first-rate5" name="review[rating]" value="5" />
+  <label for="first-rate5" title="Amazing">5 stars</label>
+</fieldset>
+</div>
+          <div class="mb-3 mt-2">
+            <label for="comment" class="form-label">Comments</label>
+            <textarea name="review[comment]" id="comment" cols="30" rows="10" class="form-control" required></textarea>
+             <div id="title" class="invalid-feedback">
+            Please enter a valid comment.
+        </div>
+         <div class="valid-feedback">
+    </div>
+          </div>
+          <button class="btn btn-outline-dark">Submit</button>
+        </form>
+      <%}%>
+      
+       <%if(listing.reviews.length >0){%>
+        <div class="row">
+           <p><b>All Reviews</b></p>
+         <%for(review of listing.reviews){%>
+            <div class="r-card col-6">
+              <div class="r-card-body">
+                <h5 class="r-card-title ms-3">@<%=review.author.username%></h5>
+                 <p class="starability-result r-card-text" data-rating=<%=review.rating%>></p>
+                <p class="r-card-text ms-3"><%=review.comment%></p>
+ 
+              </div>
+                <% if(currUser && currUser._id.equals(review.author._id)){ %>
+              <form class="mb-3" method="POST" action="/listings/<%=listing._id%>/reviews/<%=review._id%>?_method=DELETE">
+                <button class="btn-solid theme-inverse ms-3" style="background-color: black;">Delete</button>
+              </form>
+              <%}%>
+            </div>
+          <%}%>
+          </div>
+        <%}%>
+      </div>
+
+      <div class="col-8 offset-3 mb-3 mt-3">
+        <h3>Where you will be</h3>
+        <div id="map">
+          <script src="/js/map.js"></script>
+
+        </div>
+      </div>
+    </div>
+</body>
+

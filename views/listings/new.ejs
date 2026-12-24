@@ -1,0 +1,59 @@
+<% layout("layouts/boilerplate.ejs")%>
+<body>
+    <div class="row mt-5">
+        <div class="col-8 offset-2">
+    <h3>Create a new listing</h3>
+    <form method="POST" action="/listings" data-bs-validate="valid" novalidate enctype="multipart/form-data">
+        <div class="mb-3">
+        <label for="title" class="form-label">Title*</label>
+        <input name="Listing[title]" placeholder="Add a catchy title" type="text" class="form-control" required>
+          <div id="title" class="invalid-feedback">
+            Please enter a valid title.
+        </div>
+        <div class="valid-feedback">
+        Title Looks good!
+    </div>
+      </div>
+        <div class="mb-3">
+         <label for="description" class="form-label">Description</label>
+         <textarea name="Listing[description]" placeholder="enter description" type="text" class="form-control"></textarea>
+        </div> 
+        <div class="mb-3">
+         <label for="Image" class="form-label">Upload Listing Image</label>
+          <input name="Listing[image][url]" type="file" class="form-control">
+        </div>
+        <div class="row gx-3">
+      <div class="md:col-4">
+         <label for="price" class="form-label">Price*</label>
+          <input name="Listing[price]" placeholder="1200" type="number" class="form-control" required>
+          <div id="title" class="invalid-feedback">
+            Price should be valid
+        </div>
+        <div class="valid-feedback">
+    </div>
+        </div>
+            <div class="md:col-8">
+        <label for="country" class="form-label">Country*</label>
+        <input name="Listing[country]" placeholder="India" type="text" class="form-control" required>
+        <div id="title" class="invalid-feedback">
+            Country name should be valid
+        </div>
+        <div class="valid-feedback">
+    </div>
+        </div>
+        </div>
+        <div class="mb-3">
+        <label for="location" class="form-label">Location*</label>
+         <input name="Listing[location]" placeholder="Jaipur,Rajasthan" type="text" class="form-control" required>
+         <div id="title" class="invalid-feedback">
+            Location should be valid
+        </div>
+        <div class="valid-feedback">
+    </div>
+        </div>
+        <button class="btn-solid theme-inverse mt-3 mb-3">Add</button>
+        <br><br>
+    </form>
+    </div>
+    </div>
+</body>
