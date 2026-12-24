@@ -23,7 +23,7 @@
      <% if(currUser && currUser._id.equals(listing.owner._id)){ %>
     <div class="btns row gx-3 col-8 offset-2">
          <a href="/listings/<%=listing._id%>/edit" class="btn-solid theme-inverse mb-5 col-4 offset-1 md:col-2">Edit</a>
-    <form method="POST" action="/listings/<%=listing._id%>/delete?_method=DELETE" class="mb-5 col-2"><button class="btn-solid theme-inverse offset-1 md:col-12" style="background-color: black;">Delete</button> </form>
+    <form method="POST" action="/listings/<%=listing._id%>?_method=DELETE" class="mb-5 col-2"><button class="btn-solid theme-inverse offset-1 md:col-12" style="background-color: black;">Delete</button> </form>
     </div>
   <%}%>
         
